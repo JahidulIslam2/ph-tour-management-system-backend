@@ -1,24 +1,25 @@
 import { error } from "console";
-import express from "express";
+
 import {Server} from "http";
 import mongoose from "mongoose";
 import { promise } from "zod";
 import { envVars } from "./config/env";
+import app from "./app";
 
 
 let server : Server;
 
-const app = express();
+
 
 
 
     const startServer = async() => {
         console.log(envVars.NODE_ENV)
         try {
-    await mongoose.connect("mongodb+srv://jahid:jahid@cluster0.pelmdaz.mongodb.net/tour-management-backend");
+    await mongoose.connect(envVars.DB_URL);
 
-    server = app.listen(5000, ()=>{
-        console.log("server is listening port 5000")
+    server = app.listen(envVars.PORT, ()=>{
+        console.log(`server is listening port ${envVars.PORT}`)
     })
 }
     
@@ -68,6 +69,7 @@ const app = express();
     
 //     process.exit(1);
 // });
+
 
 
 startServer();
